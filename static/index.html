@@ -123,6 +123,10 @@
   </main>
 
   <script>
+    // API base derived from the current path, so the app works at "/", "/agent",
+    // or any sub-path a reverse proxy strips before forwarding.
+    const BASE = location.pathname.replace(/\/+$/, "");
+
     // Conversation history sent to the backend each turn: [{role, text}]
     const history = [];
     const messagesEl = document.getElementById("messages");
@@ -160,7 +164,7 @@
 
       card.querySelector(".confirm").onclick = async () => {
         card.querySelectorAll("button").forEach(b => b.disabled = true);
-        const res = await fetch("/api/tickets", {
+        const res = await fetch(`${BASE}/api/tickets`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(proposal),
@@ -189,7 +193,7 @@
 
       sendBtn.disabled = true;
       try {
-        const res = await fetch("/api/chat", {
+        const res = await fetch(`${BASE}/api/chat`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ history }),
@@ -210,7 +214,7 @@
     };
 
     async function loadTickets() {
-      const res = await fetch("/api/tickets");
+      const res = await fetch(`${BASE}/api/tickets`);
       const tickets = await res.json();
       if (!tickets.length) {
         ticketsEl.innerHTML = '<div class="empty">No tickets yet.</div>';

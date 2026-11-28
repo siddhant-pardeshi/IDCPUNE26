@@ -34,6 +34,30 @@ This project is that idea, shrunk to something you can read in one sitting: a su
 
 ---
 
+## 🎪 Built live at the event — IDC Community Connect, Pune
+
+<div align="center">
+<img src="assets/event-spotlight.svg" alt="Animated event spotlight — Indian Data Club Community Connect Pune: rotating rings around the official logo, the event poster with a shine sweep, and the full event facts" width="100%"/>
+<br/>
+<sub><b>28 Nov 2026 · 10:00 AM IST · Technogise Photos Ltd — Ojas Mahal Banquet, CP-63 MIDC, Chinchwad, Pune</b><br/>speaker <b>Shreeshailaya Vittal Kalmadi</b> · Senior Software Engineer — Data &amp; Platform Engineering · AI/Automation</sub>
+</div>
+
+This project wasn't a tutorial follow-along — **the agent, the human-approval gate, and the live deployment were all built during the hands-on session and shipped before the day ended.** The workshop's core idea is baked into the code: a chatbot talks, an agent acts, and a *human approves*.
+
+<details>
+<summary><b>🖼️ Official event artwork — click to expand</b></summary>
+<br/>
+
+| Event poster | Community Connect badge |
+|---|---|
+| <img src="assets/event/idc-event-poster.jpg" width="360" alt="IDC Community Connect Pune — Beyond ChatGPT: Build Your First AI Agent, 28th Nov 2026, Technogise"/> | <img src="assets/event/idc-logo.jpg" width="220" alt="Indian Data Club — Community Connect, Pune"/> |
+
+*Artwork © Indian Data Club / Technogise — included to document where and by whom this project was built.*
+
+</details>
+
+---
+
 ## ✨ Features — every one of them, in detail
 
 ### 1 · The terminal agent — `agent.py`
@@ -245,7 +269,9 @@ IDCPUNE26/
 │   ├── banner.svg
 │   ├── architecture.svg
 │   ├── demo-terminal.svg
-│   └── demo-confirm.svg
+│   ├── demo-confirm.svg
+│   ├── event-spotlight.svg   # animated event spotlight (embedded official artwork)
+│   └── event/                # official IDC Community Connect poster + logo
 ├── Dockerfile            # python:3.11-slim + uvicorn on :8000
 ├── docker-compose.yml    # tickets-data volume + healthcheck
 ├── vercel.json           # serverless routing

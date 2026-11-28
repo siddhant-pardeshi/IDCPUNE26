@@ -1,53 +1,159 @@
-# Beyond ChatGPT: Build Your First AI Agent
-## Agents 
-- Today we build something that goes one step further: it decides to do something for you.
-- An AI agent is a software system that uses artificial intelligence to perceive its environment, make decisions, and take actions autonomously to achieve specific goals.
+<div align="center">
 
-## Chat Box vs Agents
-- A chatbot takes text in, gives text out. That is it.
-- An agent can also choose to run a piece of your code (a "tool"), look at the result, and then answer. The model does not run the code - your program does. The model just decides.
-- Today there is exactly one tool: "create a ticket"
-- The model does not create the ticket. The model asks to, and our Python code does it - only after a human says yes.
-- Not to build big tool understand the concepts and prepare for future 
+<img src="assets/banner.svg" alt="Beyond ChatGPT — Build Your First AI Agent" width="100%"/>
 
+### The AI agent that doesn't just talk — it **acts**, with permission.
 
+**Python · Gemini · FastAPI · Human-in-the-loop tool calling · Zero paid tools · Zero frameworks**
 
-## Ticket 
-- No Jira, no Zendesk, nothing paid. A ticket is just a record saved to a file called tickets.json on this laptop.
-- Each ticket has an id, a title, a description, a priority, a status, and a time.
-- We ask for a "y" before saving, because an agent that can take actions should check with a human before doing anything real. This is the responsible-AI point.
+[![Live on Vercel](https://img.shields.io/badge/●_LIVE-idc--ai--agent.vercel.app-22c55e?style=for-the-badge&labelColor=04220f)](https://idc-ai-agent.vercel.app)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Google Gemini](https://img.shields.io/badge/Google_Gemini-3.5_Flash-8E75B2?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](#license)
 
+**▶ Try it now: [idc-ai-agent.vercel.app](https://idc-ai-agent.vercel.app)** — type *"My app shows a database connection error"* and watch the agent ask permission before it acts.
 
-## Lets Get Started 
+</div>
 
-### Setup Project
-- go to https://aistudio.google.com/api-keys and create an free API KEY
-- Clone Repo / Download predefined template
-  - git clone `https://github.com/shreeshailaya/IDCPUNE26.git`
-  - or Download the zip and unzip it 
-- 3 things needs to be there with you
-    - VS Code with Copilot
-    - Pre defined code or any coding agent  
-    - Gemini Token (RaQ) https://pastebin.com/VCuP162u
+---
 
-### How to Run code 
-```
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+## 🤔 What is this, really?
+
+A **chatbot** takes text in and gives text out. That's it.
+
+An **agent** can also choose to run a piece of *your* code — a **tool** — look at the result, and then answer. Here is the crucial part people miss:
+
+> **The model does not run the code. Your program does. The model only *decides*.**
+
+This project is that idea, shrunk to something you can read in one sitting: a support agent where the one tool is `create_ticket()`, and where a **human must say yes** before anything real happens. That last part — the human gate — is the responsible-AI heart of the whole workshop.
+
+<div align="center">
+<img src="assets/architecture.svg" alt="Animated architecture: how the agent thinks" width="100%"/>
+</div>
+
+---
+
+## ✨ Features — every one of them, in detail
+
+### 1 · The terminal agent — `agent.py`
+<div align="center"><img src="assets/demo-terminal.svg" alt="Animated terminal demo" width="70%"/></div>
+
+The live-coding centerpiece. One file, ~70 lines, no frameworks — the whole agent loop naked and visible.
+
+**What it does, step by step:**
+1. Prints a ready banner and keeps a conversation `history` list
+2. Sends your message to Gemini with the `create_ticket` tool attached
+3. **Automatic function calling is disabled on purpose** — so you can *see* the model's tool request instead of it happening invisibly inside a library
+4. If Gemini asks for the tool: the draft ticket is printed, and you get `Create this ticket? (y/n)` — typing anything but `y` cancels it
+5. Your code runs `create_ticket(**args)`, saves to disk, and hands the result back to Gemini so it writes a natural confirmation ("Ticket #1 is logged…")
+
+**How to use it:**
+```powershell
 python agent.py
 ```
+Then try:
+- `hello` → plain reply, no ticket (it knows the difference)
+- `My application is not working. I am getting a database connection error.` → proposal → `y` → ticket saved
+- `quit` or `exit` → leaves
 
+**Why it matters:** every stage of "model decides → human approves → code acts" is printed in the terminal. Perfect for teaching.
 
-### Terminal Agent vs The UI Wrapper 
-- python agent.py
-- run full app `uvicorn app:app --reload`
+---
 
-### Archicture of Code  
-<img width="393" height="245" alt="image" src="https://github.com/user-attachments/assets/f46b1ecd-1c72-40e1-8641-f79bf251d128" />
+### 2 · The web app — `app.py` + `static/index.html`
+<div align="center"><img src="assets/demo-confirm.svg" alt="Animated web UI demo" width="80%"/></div>
 
-### Prompts worth to try 
-#### Prompt 1: Auto-categorize tickets
+The same agent idea served over HTTP — a polished single-page UI with a chat on the left and a live tickets panel on the right. This is the version that's hosted.
+
+**What it does, step by step:**
+1. Your chat history is POSTed to `/api/chat`
+2. Gemini answers — a plain reply goes straight into the bubble
+3. If Gemini wants a ticket, the backend does **not** save it. It returns a `proposal` payload instead
+4. An amber proposal card appears with **Create ticket / Cancel** — nothing is written to disk until you click **Create ticket**
+5. The tickets panel re-fetches from `/api/tickets` and shows every saved ticket with priority pills (LOW / MEDIUM / HIGH)
+
+**How to run it locally:**
+```powershell
+uvicorn app:app --reload
+```
+Open <http://localhost:8000> — chat on the left, tickets on the right, confirm-click in the middle.
+
+---
+
+### 3 · Gemini tool-calling with a human gate — `llm.py`
+The brain, wired for teaching:
+
+| Piece | What it does | Why it's interesting |
+|---|---|---|
+| `client` + `MODEL` | One shared Gemini client (`gemini-3.5-flash` by default — override with `GEMINI_MODEL`) | CLI and web app behave **identically** because they share this file |
+| `SYSTEM_INSTRUCTION` | "friendly IT support… only call the tool when the user reports an *actual* problem" | This is where agent behavior is tuned — change the words, change the judgment |
+| `tools=[create_ticket]` | Gemini reads the function **name + docstring** to decide when/how to call it | The docstring *is* the tool's manual — edit it and the agent's accuracy changes |
+| `automatic_function_calling(disable=True)` | The library is NOT allowed to auto-run the tool | The single most important line: it keeps the human gate possible |
+
+**How to customize:** edit `SYSTEM_INSTRUCTION` to make the agent stricter or looser, edit the `create_ticket` docstring to teach it new categories. No other code changes needed.
+
+---
+
+### 4 · The one tool — `tools.py`
+`create_ticket(title, description, priority)` — deliberately boring, deliberately transparent:
+
+- Validates priority (`low` / `medium` / `high`, falls back to `medium` on junk)
+- Assigns auto-incrementing `id`, stamps `created_at`, marks `status: open`
+- Writes human-readable JSON to `tickets.json` (override location with `TICKETS_FILE` — the Docker/Vercel deployments set it to a writable path)
+- `list_tickets()` powers the side panel
+- **No Jira, no Zendesk, nothing paid** — a ticket is just a record, so the whole concept stays inspectable
+
+**How to see it working:** create a ticket in the app, then open `tickets.json` — you'll find the exact dict the agent proposed.
+
+---
+
+### 5 · The REST API — `app.py`
+| Method | Route | Purpose |
+|---|---|---|
+| `POST` | `/api/chat` | One agent turn. Returns `{"type":"reply"}` or `{"type":"proposal", ...}` — never saves by itself |
+| `GET` | `/api/tickets` | Every saved ticket, for the side panel |
+| `POST` | `/api/tickets` | **Confirmed** creation — only the browser's confirm-click calls this |
+| `GET` | `/` | The single-page UI |
+
+The API shape *is* the lesson: the model can only ever produce a proposal; the endpoint that mutates state is separate and human-triggered.
+
+---
+
+### 6 · Deploy anywhere in one command
+| Target | Command | Notes |
+|---|---|---|
+| **Vercel** ✅ *live* | `vercel deploy --prod` | `api/index.py` + `vercel.json` included; set `GEMINI_API_KEY`, `GEMINI_MODEL`, `TICKETS_FILE=/tmp/tickets.json` |
+| **Docker / Dokploy** | `docker compose up --build` | `TICKETS_FILE=/data/tickets.json` persisted in the `tickets-data` volume; healthcheck included |
+| **Local** | `uvicorn app:app --reload` | Secrets in `.env`, never committed |
+
+---
+
+## 🚀 Quickstart (2 minutes)
+
+```powershell
+git clone https://github.com/siddhant-pardeshi/IDCPUNE26.git
+cd IDCPUNE26
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+copy .env.example .env              # then paste a free key from https://aistudio.google.com/api-keys
+python agent.py                     # terminal agent — or —
+uvicorn app:app --reload            # web app → http://localhost:8000
+```
+
+> ⚠️ `GEMINI_MODEL` defaults to `gemini-3.5-flash`. If your key predates the model retirement you can set `gemini-2.5-flash`, but new keys should use the default.
+
+---
+
+## 🎓 Workshop: 3 hands-on build prompts
+
+Each prompt is a guided feature-build for the live session — copy-paste one into your coding agent:
+
+<details>
+<summary><b>Prompt 1 — Auto-categorize tickets</b></summary>
 
 ```
 Project: a small Python support-ticket agent in this folder. Read llm.py, tools.py, app.py and static/index.html first.
@@ -69,8 +175,11 @@ Test:
 - Run `python agent.py` and type "I get a database connection error". The proposed ticket should show category "database".
 - Run `uvicorn app:app --reload` and check the same thing in the browser at http://localhost:8000.
 ```
+</details>
 
-#### Prompt 2: Add a second tool (service status check)
+<details>
+<summary><b>Prompt 2 — Add a second tool (service status check)</b></summary>
+
 ```
 Project: a small Python support-ticket agent in this folder. Read llm.py, tools.py, agent.py and app.py first.
 
@@ -93,7 +202,11 @@ Constraints:
 
 Test in the terminal with `python agent.py`, then in the browser with `uvicorn app:app --reload`.
 ```
-#### Prompt 3: Resolve a ticket
+</details>
+
+<details>
+<summary><b>Prompt 3 — Resolve a ticket</b></summary>
+
 ```
 Project: a small Python support-ticket agent in this folder. Read tools.py, app.py and static/index.html first.
 
@@ -111,148 +224,50 @@ Constraints:
 
 Test: create a ticket through the chat, click Resolve, and check that tickets.json now shows "status": "resolved" for that ticket.
 ```
-
-
-
-
-
-
-
+</details>
 
 ---
-Lets Deploy the code - If you have git push it otherwise zip it 
----
----
 
+## 🗂️ Project structure
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-A tiny Python agent that chats with you and, when you report a problem, decides to
-create a support ticket. It uses a free Google Gemini key and writes tickets to a
-local `tickets.json` file. No paid tools, no frameworks.
-
-The whole point: a chatbot only *talks*; an agent can *take an action*. Here the
-action is creating a ticket.
-
-There are two ways to run it:
-
-- **Terminal** (`agent.py`) - best for the live-coding part of the workshop.
-- **Web app** (`app.py` + `static/index.html`) - a page with a chat and a live
-  tickets panel, meant for hosting on Dokploy.
-
-## What is in here
-
-| File | What it does |
-| --- | --- |
-| `agent.py` | Terminal chat loop. Talks to Gemini and runs the tool when asked. |
-| `app.py` | FastAPI web app: chat + tickets panel, same agent idea over HTTP. |
-| `static/index.html` | The single-page UI (chat on the left, tickets on the right). |
-| `llm.py` | Shared Gemini client, system instruction, and tool wiring. |
-| `tools.py` | The one tool: `create_ticket()` writes to `tickets.json`. |
-| `.env.example` | Template for your secret key. Copy to `.env`. |
-| `requirements.txt` | `google-genai`, `python-dotenv`, `fastapi`, `uvicorn`. |
-| `Dockerfile` / `docker-compose.yml` | For hosting the web app (e.g. on Dokploy). |
-
-## Setup (Windows / PowerShell)
-
-1. Create and activate a virtual environment:
-
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-
-2. Install the two libraries:
-
-   ```powershell
-   pip install -r requirements.txt
-   ```
-
-3. Create your `.env` from the template:
-
-   ```powershell
-   copy .env.example .env
-   ```
-
-4. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey),
-   then paste it into `.env` after `GEMINI_API_KEY=`.
-
-5. Run the agent:
-
-   ```powershell
-   python agent.py
-   ```
-
-## Try it
-
-Type these in the chat:
-
-- `hello` — the agent just replies. No ticket is created.
-- `My application is not working. I am getting a database connection error.` —
-  the agent decides to create a ticket, shows you the draft, and asks you to
-  confirm with `y` before saving.
-
-Type `quit` to exit. Open `tickets.json` to see what was saved.
-
-## Run the web app locally
-
-With the venv active and `.env` filled in:
-
-```powershell
-uvicorn app:app --reload
+```
+IDCPUNE26/
+├── agent.py              # terminal agent loop (CLI demo)
+├── app.py                # FastAPI web app (chat + tickets panel + REST API)
+├── llm.py                # shared Gemini client, system instruction, tool wiring
+├── tools.py              # create_ticket() / list_tickets() → tickets.json
+├── static/
+│   └── index.html        # single-page UI (all inline — no build step)
+├── api/
+│   ├── index.py          # Vercel serverless entrypoint
+│   └── requirements.txt  # pinned deps for the Vercel Python runtime
+├── assets/               # the animated diagrams you see in this README
+│   ├── banner.svg
+│   ├── architecture.svg
+│   ├── demo-terminal.svg
+│   └── demo-confirm.svg
+├── Dockerfile            # python:3.11-slim + uvicorn on :8000
+├── docker-compose.yml    # tickets-data volume + healthcheck
+├── vercel.json           # serverless routing
+├── .env.example          # GEMINI_API_KEY / GEMINI_MODEL template
+└── requirements.txt      # google-genai, python-dotenv, fastapi, uvicorn
 ```
 
-Open http://localhost:8000. Chat on the left; when the agent proposes a ticket,
-click **Create ticket** to approve it, and it appears in the panel on the right.
+## 🔐 Secrets — the responsible way
+- `.env` is **git-ignored** — real keys never enter the repo
+- On Vercel, `GEMINI_API_KEY` is stored as an **encrypted secret**, injected at runtime
+- The Docker/Dokploy path reads the key from the host's Environment tab, not the image
+- Get your own free key: [Google AI Studio](https://aistudio.google.com/api-keys)
 
-## Host on Dokploy
+## 🙏 Credits
+Built for **[Indian Data Club](https://github.com/Indian-Data-Club) Community Connect, Pune — *"Beyond ChatGPT: Build Your First AI Agent"***, from the original workshop template by [shreeshailaya](https://github.com/shreeshailaya/IDCPUNE26). This fork is the live-deployed, documented edition.
 
-The web app ships as one container.
+---
 
-1. Push this folder to a Git repository Dokploy can reach.
-2. In Dokploy, create a **Compose** application pointing at this repo (it uses
-   `docker-compose.yml`).
-3. Set the environment variables in Dokploy's **Environment** tab (do not commit
-   the real key):
-   - `GEMINI_API_KEY` - the shared free key.
-   - `GEMINI_MODEL` - `gemini-2.5-flash`.
-4. Deploy. Dokploy builds the image and routes its domain to port `8000`.
+<div align="center">
 
-Tickets persist in the `tickets-data` Docker volume, so they survive restarts
-and redeploys. To build and run it yourself first:
+**⭐ Star this repo if the agent-loop clicked for you — it's the best feedback a workshop can get.**
 
-```powershell
-docker compose up --build
-```
+[Live Demo](https://idc-ai-agent.vercel.app) · [Report an issue](https://github.com/siddhant-pardeshi/IDCPUNE26/issues) · [Follow me](https://github.com/siddhant-pardeshi)
 
+</div>

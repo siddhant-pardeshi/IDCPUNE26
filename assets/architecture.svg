@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.5" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#f472b6"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;200 0;0 0" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="stageFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#182347"/>
+      <stop offset="1" stop-color="#101a38"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" rx="20" fill="#0a1022"/>
+  <rect x="1" y="1" width="1198" height="558" rx="19" fill="none" stroke="#233258" stroke-width="1.5"/>
+
+  <text x="600" y="52" font-size="28" font-weight="800" fill="url(#title)" text-anchor="middle">How the agent thinks &#8212; every step visible</text>
+  <text x="600" y="80" font-size="15" fill="#8fa0c9" text-anchor="middle">No frameworks. No magic. A loop you can read in one file.</text>
+
+  <!-- ===== stage boxes ===== -->
+  <g font-size="16" font-weight="700">
+    <!-- 1 -->
+    <rect x="42" y="130" width="180" height="92" rx="16" fill="url(#stageFill)" stroke="#60a5fa" stroke-width="2"/>
+    <text x="132" y="168" fill="#cfe0ff" text-anchor="middle">1 &#183; You type</text>
+    <text x="132" y="192" font-size="12" font-weight="400" fill="#8fa0c9" text-anchor="middle">CLI prompt or web chat box</text>
+    <circle cx="132" cy="132" r="4" fill="#60a5fa"><animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/></circle>
+
+    <!-- 2 -->
+    <rect x="266" y="130" width="180" height="92" rx="16" fill="url(#stageFill)" stroke="#a78bfa" stroke-width="2"/>
+    <text x="356" y="168" fill="#d9ccff" text-anchor="middle">2 &#183; Gemini</text>
+    <text x="356" y="192" font-size="12" font-weight="400" fill="#9f8fd0" text-anchor="middle">system prompt + tool schema</text>
+    <circle cx="356" cy="132" r="4" fill="#a78bfa"><animate attributeName="opacity" values="1;0.2;1" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle>
+
+    <!-- 3 -->
+    <rect x="490" y="130" width="180" height="92" rx="16" fill="url(#stageFill)" stroke="#f472b6" stroke-width="2"/>
+    <text x="580" y="168" fill="#f8d3e8" text-anchor="middle">3 &#183; Decides</text>
+    <text x="580" y="192" font-size="12" font-weight="400" fill="#c98bb1" text-anchor="middle">reply &#183; or &#183; call create_ticket</text>
+    <circle cx="580" cy="132" r="4" fill="#f472b6"><animate attributeName="opacity" values="1;0.2;1" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle>
+
+    <!-- 4 -->
+    <rect x="714" y="130" width="180" height="92" rx="16" fill="url(#stageFill)" stroke="#fbbf24" stroke-width="2"/>
+    <text x="804" y="168" fill="#fde9b8" text-anchor="middle">4 &#183; You approve</text>
+    <text x="804" y="192" font-size="12" font-weight="400" fill="#c9a55a" text-anchor="middle">human-in-the-loop gate</text>
+    <circle cx="804" cy="132" r="4" fill="#fbbf24"><animate attributeName="opacity" values="1;0.2;1" dur="2s" begin="1.2s" repeatCount="indefinite"/></circle>
+
+    <!-- 5 -->
+    <rect x="938" y="130" width="180" height="92" rx="16" fill="url(#stageFill)" stroke="#34d399" stroke-width="2"/>
+    <text x="1028" y="168" fill="#b9f5d8" text-anchor="middle">5 &#183; Ticket saved</text>
+    <text x="1028" y="192" font-size="12" font-weight="400" fill="#6fae8f" text-anchor="middle">tickets.json &#183; id + timestamp</text>
+    <circle cx="1028" cy="132" r="4" fill="#34d399"><animate attributeName="opacity" values="1;0.2;1" dur="2s" begin="1.6s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- ===== arrows + pulses ===== -->
+  <g stroke-width="2.4" fill="none">
+    <path id="a1" d="M 222 176 H 266" stroke="#3b5bb5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/></path>
+    <path id="a2" d="M 446 176 H 490" stroke="#3b5bb5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/></path>
+    <path id="a3" d="M 670 176 H 714" stroke="#3b5bb5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/></path>
+    <path id="a4" d="M 894 176 H 938" stroke="#3b5bb5" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/></path>
+  </g>
+  <g>
+    <circle r="5" fill="#93c5fd"><animateMotion dur="1.6s" repeatCount="indefinite" path="M 222 176 H 266"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/></circle>
+    <circle r="5" fill="#c4b5fd"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite" path="M 446 176 H 490"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle r="5" fill="#f9a8d4"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M 670 176 H 714"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle r="5" fill="#fde68a"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite" path="M 894 176 H 938"/><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="1.2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- ===== tool-result loop back ===== -->
+  <path id="loop" d="M 1028 222 V 300 H 356 V 222" fill="none" stroke="#2c9c74" stroke-width="2.2" stroke-dasharray="7 8">
+    <animate attributeName="stroke-dashoffset" values="0;-60" dur="2.4s" repeatCount="indefinite"/>
+  </path>
+  <circle r="5.5" fill="#6ee7b7">
+    <animateMotion dur="3.2s" repeatCount="indefinite" path="M 1028 222 V 300 H 356 V 222"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="560" y="284" width="270" height="32" rx="16" fill="#0e2a1d" stroke="#2c9c74" stroke-width="1.5"/>
+  <text x="695" y="305" font-size="13.5" fill="#a7f3c9" text-anchor="middle">tool result &#8594; Gemini writes the final answer</text>
+
+  <!-- ===== feature callouts under the flow ===== -->
+  <g font-size="13.5">
+    <g transform="translate(60,352)">
+      <rect width="250" height="76" rx="12" fill="#101a38" stroke="#233258"/>
+      <text x="16" y="26" fill="#e7ecff" font-weight="700">Automatic function calling</text>
+      <text x="16" y="46" fill="#8fa0c9">is disabled on purpose &#8212; the room</text>
+      <text x="16" y="64" fill="#8fa0c9">can SEE every step of the loop.</text>
+    </g>
+    <g transform="translate(330,352)">
+      <rect width="250" height="76" rx="12" fill="#101a38" stroke="#233258"/>
+      <text x="16" y="26" fill="#fde9b8" font-weight="700">The model never acts alone</text>
+      <text x="16" y="46" fill="#8fa0c9">it only asks. Python runs the tool,</text>
+      <text x="16" y="64" fill="#8fa0c9">only after a human says yes.</text>
+    </g>
+    <g transform="translate(600,352)">
+      <rect width="250" height="76" rx="12" fill="#101a38" stroke="#233258"/>
+      <text x="16" y="26" fill="#b9f5d8" font-weight="700">Zero paid tools, zero database</text>
+      <text x="16" y="46" fill="#8fa0c9">a ticket is just a record in a local</text>
+      <text x="16" y="64" fill="#8fa0c9">tickets.json &#8212; id, title, priority.</text>
+    </g>
+    <g transform="translate(870,352)">
+      <rect width="270" height="76" rx="12" fill="#101a38" stroke="#233258"/>
+      <text x="16" y="26" fill="#f8d3e8" font-weight="700">Two ways to run it</text>
+      <text x="16" y="46" fill="#8fa0c9">python agent.py in the terminal,</text>
+      <text x="16" y="64" fill="#8fa0c9">or the FastAPI web app on Vercel.</text>
+    </g>
+  </g>
+
+  <text x="600" y="502" font-size="15" fill="#8fa0c9" text-anchor="middle">Chatbot = talks &#183; Agent = <tspan fill="#a7f3c9" font-weight="700">acts</tspan> &#8212; responsibly, with permission.</text>
+  <text x="600" y="528" font-size="13" font-family="Consolas, monospace" fill="#4c5f8f" text-anchor="middle">agent.py &#183; llm.py &#183; tools.py &#183; app.py &#183; static/index.html</text>
+</svg>

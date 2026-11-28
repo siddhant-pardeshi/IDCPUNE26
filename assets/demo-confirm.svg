@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="720" height="420" rx="16" fill="#0a1022" stroke="#233258" stroke-width="1.5"/>
+
+  <!-- left: chat column -->
+  <text x="24" y="36" font-size="14" font-weight="700" fill="#cfe0ff">Chat</text>
+  <line x1="16" y1="46" x2="470" y2="46" stroke="#233258"/>
+
+  <g> <!-- user message -->
+    <rect x="256" y="62" width="204" height="34" rx="10" fill="#2563eb"/>
+    <text x="266" y="83" font-size="12.5" fill="#fff">My app shows a database error</text>
+    <animate attributeName="opacity" values="0;0;1;1;1;0" keyTimes="0;0.02;0.06;0.9;0.96;1" dur="12s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- proposal card: slides in, button pulses, then resolved -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 -26;0 -26;0 0;0 0" keyTimes="0;0.08;0.14;1" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;1;0" keyTimes="0;0.08;0.14;0.9;0.96;1" dur="12s" repeatCount="indefinite"/>
+    <rect x="24" y="108" width="446" height="150" rx="12" fill="#422006" stroke="#a16207" stroke-width="1.6"/>
+    <text x="40" y="134" font-size="13" font-weight="700" fill="#fde68a">&#9888; The agent wants to create a ticket</text>
+    <text x="40" y="162" font-size="12.5" fill="#cbd5e1"><tspan fill="#94a3b8">Title    </tspan> Database connection error</text>
+    <text x="40" y="184" font-size="12.5" fill="#cbd5e1"><tspan fill="#94a3b8">Priority </tspan> <tspan fill="#f87171" font-weight="700">HIGH</tspan>
+      <animate attributeName="opacity" values="1;0.45;1" dur="1.4s" begin="2.2s" repeatCount="indefinite"/>
+    </text>
+    <rect x="40" y="206" width="118" height="32" rx="8" fill="#2563eb">
+      <animate attributeName="opacity" values="1;0.55;1" dur="1.2s" begin="2.6s" repeatCount="indefinite"/>
+    </rect>
+    <text x="99" y="226" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Create ticket</text>
+    <rect x="168" y="206" width="76" height="32" rx="8" fill="#475569"/>
+    <text x="206" y="226" font-size="12.5" fill="#e2e8f0" text-anchor="middle">Cancel</text>
+    <text x="470" y="226" font-size="11" fill="#8fa0c9" text-anchor="end">nothing saved yet</text>
+  </g>
+
+  <!-- system confirmation line -->
+  <g>
+    <animate attributeName="opacity" values="0;0;1;1;1;0" keyTimes="0;0.42;0.48;0.9;0.96;1" dur="12s" repeatCount="indefinite"/>
+    <rect x="24" y="278" width="330" height="32" rx="10" fill="#065f46"/>
+    <text x="40" y="299" font-size="12.5" fill="#a7f3c9">&#10003; Ticket #1 created and saved.</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="492" y1="16" x2="492" y2="404" stroke="#233258"/>
+
+  <!-- right: tickets panel -->
+  <text x="516" y="36" font-size="14" font-weight="700" fill="#cfe0ff">Tickets</text>
+  <line x1="504" y1="46" x2="704" y2="46" stroke="#233258"/>
+  <g>
+    <animate attributeName="opacity" values="1;1;1;1;0;0" keyTimes="0;0.4;0.46;0.9;0.96;1" dur="12s" repeatCount="indefinite"/>
+    <text x="604" y="140" font-size="13" fill="#64748b" text-anchor="middle">No tickets yet.</text>
+  </g>
+
+  <!-- ticket card slides in -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 24;0 24;0 0;0 0" keyTimes="0;0.44;0.5;1" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;1;0" keyTimes="0;0.44;0.5;0.9;0.96;1" dur="12s" repeatCount="indefinite"/>
+    <rect x="504" y="62" width="200" height="88" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.6">
+      <animate attributeName="stroke" values="#34d399;#a7f3c9;#34d399" dur="1.6s" begin="5s" repeatCount="indefinite"/>
+    </rect>
+    <text x="516" y="84" font-size="11.5" fill="#94a3b8">#1 &#183; open</text>
+    <rect x="656" y="72" width="38" height="15" rx="8" fill="#b91c1c"/>
+    <text x="675" y="83" font-size="9" font-weight="700" fill="#fff" text-anchor="middle">HIGH</text>
+    <text x="516" y="108" font-size="12.5" font-weight="600" fill="#e2e8f0">Database connection error</text>
+    <text x="516" y="128" font-size="11" fill="#cbd5e1">My app shows a database error</text>
+  </g>
+
+  <text x="360" y="398" font-size="12" fill="#8fa0c9" text-anchor="middle">the confirm click is the whole point &#8212; agents act, humans approve</text>
+</svg>

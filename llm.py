@@ -23,7 +23,7 @@ if not API_KEY:
     )
 
 client = genai.Client(api_key=API_KEY)
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 
 SYSTEM_INSTRUCTION = (
     "You are a friendly IT support assistant. "

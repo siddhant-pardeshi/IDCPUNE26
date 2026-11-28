@@ -236,3 +236,6 @@ __marimo__/
 
 # Local tooling
 .mimosa/
+
+# Vercel
+.vercel/
